@@ -1,0 +1,30 @@
+name: macOS test check (PR 16152)
+on:
+  push:
+    branches: [mac-ch32-check]
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - name: Host tools
+        run: uname -m; sw_vers; gcc --version; python3 --version
+      - name: CH32 regression tests (stock tools)
+        run: make -C src/test test-ch32
+      - name: make test (stock clang)
+        if: always()
+        run: make test
+      - name: Install LLVM 18
+        if: always()
+        run: brew install llvm@18
+      - name: make test (LLVM 18)
+        if: always()
+        run: |
+          export PATH="$(brew --prefix llvm@18)/bin:$PATH"
+          clang --version
+          make test
