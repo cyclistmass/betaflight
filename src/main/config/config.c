@@ -669,13 +669,15 @@ void validateAndFixGyroConfig(void)
 
 #if defined(USE_DSHOT) && defined(USE_PID_DENOM_CHECK)
         /* If bidirectional DSHOT is being used on an F4, F7 or G4 then force DSHOT300. The motor update restrictions then applied
-         * will automatically consider the loop time and adjust pid_process_denom appropriately
+         * will automatically consider the loop time and adjust pid_process_denom appropriately.
+         * dshot_bidir_full_rate = ON skips this, at the pilot's choice, to run DSHOT600 and a faster PID loop with bidir.
          */
         if (true
 #ifdef USE_PID_DENOM_OVERCLOCK_LEVEL
         && (systemConfig()->cpu_overclock < USE_PID_DENOM_OVERCLOCK_LEVEL)
 #endif
         && motorConfig()->dev.useDshotTelemetry
+        && !motorConfig()->dshotBidirFullRate
         ) {
             if (motorConfig()->dev.motorProtocol == MOTOR_PROTOCOL_DSHOT600) {
                 motorConfigMutable()->dev.motorProtocol = MOTOR_PROTOCOL_DSHOT300;

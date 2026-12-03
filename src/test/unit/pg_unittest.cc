@@ -54,6 +54,7 @@ PG_RESET_TEMPLATE(motorConfig_t, motorConfig,
     .mincommand = 1000,
     .kv = 1000,
     .motorPoleCount = 14,
+    .dshotBidirFullRate = 0,
 );
 
 typedef struct testElement_s {

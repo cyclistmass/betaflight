@@ -46,6 +46,7 @@
 #define PARAM_NAME_SERIAL_RX_PROVIDER "serialrx_provider"
 #define PARAM_NAME_MOTOR_IDLE "motor_idle"
 #define PARAM_NAME_DSHOT_BIDIR "dshot_bidir"
+#define PARAM_NAME_DSHOT_BIDIR_FULL_RATE "dshot_bidir_full_rate"
 #define PARAM_NAME_USE_UNSYNCED_PWM "use_unsynced_pwm"
 #define PARAM_NAME_MOTOR_PWM_PROTOCOL "motor_pwm_protocol"
 #define PARAM_NAME_MOTOR_PWM_RATE "motor_pwm_rate"

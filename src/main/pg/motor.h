@@ -90,6 +90,7 @@ typedef struct motorConfig_s {
     uint16_t mincommand;                    // This is the value for the ESCs when they are not armed. In some cases, this value must be lowered down to 900 for some specific ESCs
     uint16_t kv;                            // Motor velocity constant (Kv) to estimate RPM under no load (unloadedRpm = Kv * batteryVoltage)
     uint8_t motorPoleCount;                 // Number of magnetic poles in the motor bell for calculating actual RPM from eRPM provided by ESC telemetry
+    uint8_t dshotBidirFullRate;             // On targets with USE_PID_DENOM_CHECK, skip the bidir DShot300 and 4 kHz PID loop limit. Zero, the default, keeps the limit, so a config saved before this field loads with the limit on.
 } motorConfig_t;
 
 PG_DECLARE(motorConfig_t, motorConfig);
